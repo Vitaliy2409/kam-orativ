@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kam Orativ — Професійний відеонагляд в Оратові</title>
+    <style>
+        /* Основні стилі */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fff;
+        }
+
+        /* Шапка сайту (Header) */
+        header {
+            background-color: rgba(26, 26, 26, 0.95); /* Напівпрозорий чорний */
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed; /* Фіксована шапка */
+            top: 0;
+            width: 90%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #f39c12; /* Золотий колір */
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .header-contacts {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .phone-link {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .phone-link:hover {
+            color: #f39c12;
+        }
+
+        /* --- ГОЛОВНИЙ БЛОК З КАРТИНКОЮ (HERO SECTION) --- */
+        .hero {
+            /* МІСЦЕ ДЛЯ ВАШОЇ КАРТИНКИ */
+            /* linear-gradient додає темний шар, щоб білий текст було видно */
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.7)), url('hero-bg.jpg');
+            
+            background-size: cover; /* Картинка покриває весь блок */
+            background-position: center; /* Центрування зображення */
+            background-repeat: no-repeat;
+            background-attachment: fixed; /* Ефект паралаксу (при прокрутці) */
+            
+            height: 100vh; /* Висота на весь екран */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #fff;
+            padding: 0 20px;
+            margin-top: 0; /* Шапка фіксована, тому маргін не потрібен */
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+            max-width: 900px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            margin-bottom: 40px;
+            text-shadow: 1px 1px 4px rgba(0,0,0,0.7);
+            font-weight: 300;
+        }
+
+        /* Кнопка */
+        .btn {
+            background: #f39c12;
+            color: #fff;
+            padding: 18px 40px;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.2rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+        }
+
+        .btn:hover {
+            background: #e67e22;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+        }
+
+        /* Блок переваг (Features) */
+        .section-features {
+            padding: 100px 10%;
+            background-color: #f9f9f9;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: #1a1a1a;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: #f39c12;
+            margin: 15px auto 0;
+            border-radius: 2px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 50px 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-top: 5px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            border-top: 5px solid #f39c12;
+        }
+
+        /* Іконки (можна замінити на картинки) */
+        .feature-icon {
+            font-size: 3rem;
+            color: #f39c12;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .feature-card h3 {
+            font-size: 1.6rem;
+            color: #1a1a1a;
+            margin-bottom: 15px;
+        }
+
+        .feature-card p {
+            color: #666;
+            font-size: 1.05rem;
+            margin: 0;
+        }
+
+        /* Підвал (Footer) */
+        footer {
+            background-color: #1a1a1a;
+            color: rgba(255,255,255,0.7);
+            text-align: center;
+            padding: 40px 20px;
+            font-size: 1rem;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        .footer-logo {
+            color: #f39c12;
+            font-weight: bold;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        /* Адаптивність для мобільних пристроїв */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                padding: 10px;
+                width: 100%;
+                position: relative;
+            }
+
+            .logo {
+                margin-bottom: 10px;
+            }
+
+            .header-contacts {
+                flex-direction: column;
+                gap: 5px;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .btn {
+                padding: 15px 30px;
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">Kam Orativ</div>
+    <div class="header-contacts">
+        <a href="tel:+380992673905" class="phone-link">ТЕЛ. +38(099)2673905</a>
+    </div>
+</header>
+
+<section class="hero">
+    <h1>Безпека вашого дому в Оратові</h1>
+    <p>Професійне встановлення систем відеонагляду: від підбору обладнання до онлайн-доступу на смартфоні.</p>
+    <a href="tel:+380992673905" class="btn">БЕЗКОШТОВНА КОНСУЛЬТАЦІЯ</a>
+</section>
+
+<section class="section-features">
+    <h2 class="section-title">Чому обирають Kam Orativ?</h2>
+    <div class="features-grid">
+        
+        <div class="feature-card">
+            <span class="feature-icon">⚙️</span> <h3>Сучасне обладнання</h3>
+            <p>Працюємо тільки з перевіреними брендами. Чітке зображення вдень та вночі.</p>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon">📱</span> <h3>Онлайн-контроль</h3>
+            <p>Налаштуємо доступ до камер з вашого смартфона або комп'ютера з будь-якої точки світу.</p>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon">⏱️</span> <h3>Швидкий монтаж</h3>
+            <p>Встановлення «під ключ» за 1-2 дні. Акуратно, надійно та в зручний для вас час.</p>
+        </div>
+
+        <div class="feature-card">
+            <span class="feature-icon">🛡️</span> <h3>Гарантія 12 місяців</h3>
+            <p>Повна технічна підтримка та гарантійне обслуговування всього встановленого обладнання.</p>
+        </div>
+
+    </div>
+</section>
+
+<footer>
+    <span class="footer-logo">Kam Orativ</span>
+    <p>&copy; 2026 Всі права захищені.</p>
+    <p>смт Оратів, Вінницька область</p>
+</footer>
+
+</body>
+</html>
